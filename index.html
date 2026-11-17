@@ -10,7 +10,6 @@
         body {
             font-family: 'Inter', sans-serif;
         }
-        /* Custom scrollbar for dark theme */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -34,7 +33,7 @@
         <!-- Header -->
         <header class="text-center mb-8">
             <h1 class="text-3xl font-bold text-zinc-100 tracking-tight">Генератор ответов на рапорты</h1>
-            <p class="text-zinc-500 mt-2">Автоматизированное формирование ответов для РОиО</p>
+            <p class="text-zinc-500 mt-2">Автоматизированное формирование ответов</p>
         </header>
 
         <!-- Settings Section -->
@@ -62,41 +61,65 @@
         </section>
 
         <!-- Tabs Navigation -->
-        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-zinc-800 p-1 rounded-xl shadow-lg border border-zinc-700/50">
-            <button onclick="switchTab('promo')" id="btn-promo" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg bg-blue-600 text-white shadow transition-all">Рапорты на повышение</button>
-            <button onclick="switchTab('dismiss')" id="btn-dismiss" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all">Рапорты на увольнение</button>
-            <button onclick="switchTab('audit')" id="btn-audit" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all">Аудит склада</button>
+        <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 bg-zinc-800 p-1 rounded-xl shadow-lg border border-zinc-700/50 overflow-x-auto">
+            <button onclick="switchTab('promo')" id="btn-promo" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg bg-orange-600 text-white shadow transition-all whitespace-nowrap">Списки на повышение</button>
+            <button onclick="switchTab('cadre')" id="btn-cadre" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all whitespace-nowrap">Кадровый аудит</button>
+            <button onclick="switchTab('dismiss')" id="btn-dismiss" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all whitespace-nowrap">Увольнение</button>
+            <button onclick="switchTab('audit')" id="btn-audit" class="flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all whitespace-nowrap">Аудит склада</button>
         </div>
 
         <!-- Promo Tab Content -->
         <div id="tab-promo" class="space-y-6 block">
-            <!-- Input Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50 space-y-4">
-                <h2 class="text-xl font-semibold text-zinc-100 mb-2 flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
-                    </svg>
-                    Данные рапорта (Повышение)
-                </h2>
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                    <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
+                        <svg id="promo-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4zm2 6a1 1 0 011-1h6a1 1 0 110 2H7a1 1 0 01-1-1zm1 3a1 1 0 100 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+                        </svg>
+                        Данные рапорта на повышение
+                    </h2>
+                    <div class="mt-4 md:mt-0 bg-zinc-900 rounded-lg p-1 inline-flex shadow-inner border border-zinc-700">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="department" value="ROiO" checked class="peer sr-only" onchange="updatePromoTheme('ROiO'); saveSettings();">
+                            <span class="block px-4 py-1.5 text-sm font-medium text-zinc-400 rounded-md peer-checked:bg-orange-600 peer-checked:text-white transition-all">РОиО</span>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="department" value="VA" class="peer sr-only" onchange="updatePromoTheme('VA'); saveSettings();">
+                            <span class="block px-4 py-1.5 text-sm font-medium text-zinc-400 rounded-md peer-checked:bg-emerald-600 peer-checked:text-white transition-all">ВА</span>
+                        </label>
+                    </div>
+                </div>
                 
                 <div>
-                    <label class="block text-sm font-medium text-zinc-400 mb-1">Текст рапорта</label>
-                    <textarea id="reportText" rows="6" placeholder="Вставьте скопированный текст рапорта сюда..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors resize-y"></textarea>
+                    <label class="block text-sm font-medium text-zinc-400 mb-1">Текст рапорта на повышение</label>
+                    <textarea id="reportText" rows="6" placeholder="Вставьте скопированный текст рапорта сюда..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-100 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-y"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-zinc-400 mb-1">Ссылка на рапорт</label>
-                        <input type="text" id="approvalLink" placeholder="https://discord.com/..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors">
+                        <input type="text" id="approvalLink" placeholder="https://discord.com/..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-zinc-400 mb-1">Дата прошлого повышения (ДД.ММ)</label>
-                        <input type="text" id="lastPromoDate" maxlength="5" placeholder="ДД.ММ" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors">
+                        <label class="block text-sm font-medium text-zinc-400 mb-1">Тег сотрудника (если нет в тексте)</label>
+                        <input type="text" id="manualTargetTag" placeholder="1234567890" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-sm font-medium text-zinc-400">Дата прошлого повышения</label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="includePromoDate" checked class="w-4 h-4 rounded border-zinc-700 bg-zinc-900 accent-orange-600 cursor-pointer" onchange="toggleDateInput(); saveSettings();">
+                                <span class="text-sm font-medium text-zinc-400 select-none">Включить</span>
+                            </label>
+                        </div>
+                        <div id="dateInputContainer" class="block transition-all">
+                            <input type="text" id="lastPromoDate" maxlength="5" placeholder="ДД.ММ" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors">
+                        </div>
                     </div>
                 </div>
 
                 <div class="pt-4">
-                    <button onclick="generatePromoResponse()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2">
+                    <button id="promo-submit-btn" onclick="generatePromoResponse()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-orange-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                         </svg>
@@ -105,7 +128,6 @@
                 </div>
             </section>
 
-            <!-- Output Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -126,15 +148,94 @@
             </section>
         </div>
 
+        <!-- Cadre Tab Content -->
+        <div id="tab-cadre" class="space-y-6 hidden">
+            <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50 space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-2 gap-4">
+                    <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
+                        <svg id="cadre-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                        </svg>
+                        Кадровый аудит
+                    </h2>
+                    
+                    <div class="bg-zinc-900 rounded-lg p-1 inline-flex shadow-inner border border-zinc-700 overflow-x-auto w-full lg:w-auto">
+                        <label class="cursor-pointer flex-1 text-center">
+                            <input type="radio" name="cadreDepartment" value="ROiO" checked class="peer sr-only" onchange="updateCadreTheme('ROiO'); saveSettings();">
+                            <span class="block px-4 py-1.5 text-sm font-medium text-zinc-400 rounded-md peer-checked:bg-orange-600 peer-checked:text-white transition-all whitespace-nowrap">РОиО</span>
+                        </label>
+                        <label class="cursor-pointer flex-1 text-center">
+                            <input type="radio" name="cadreDepartment" value="Prizyv" class="peer sr-only" onchange="updateCadreTheme('Prizyv'); saveSettings();">
+                            <span class="block px-4 py-1.5 text-sm font-medium text-zinc-400 rounded-md peer-checked:bg-blue-600 peer-checked:text-white transition-all whitespace-nowrap">Призыв</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Стандартное окно для РОиО -->
+                <div id="cadre-standard-inputs" class="space-y-4 block">
+                    <p class="text-sm text-orange-400 bg-orange-900/20 border border-orange-900 p-3 rounded-lg">Вставьте отчет с вкладки "ic-списки-на-повышение". Скрипт сам удалит 5-й пункт и заменит 1-й на ваши данные.</p>
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-1">Отчет со списков на повышение</label>
+                        <textarea id="cadreReportText" rows="6" placeholder="1. <@тег> // Имя 000-000&#10;2. <@тег> // Имя 000-000&#10;3. Повышен до...&#10;4. дд.мм.2026&#10;5. ** Ранее повышался... **" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-100 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-y"></textarea>
+                    </div>
+                </div>
+
+                <!-- Специальные окна для Призыва (27 шт) -->
+                <div id="cadre-prizyv-inputs" class="hidden space-y-4">
+                    <div class="bg-blue-900/20 border border-blue-900 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-sm text-blue-400">Вставьте текст заявки. Пустые блоки будут проигнорированы.</p>
+                        <div class="w-full sm:w-auto">
+                            <label class="block text-xs font-medium text-blue-300 mb-1">Тип принятия для всех:</label>
+                            <select id="globalPrizyvType" class="w-full sm:w-64 bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-zinc-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 text-sm transition-colors" onchange="saveSettings()">
+                                <option value="дневному призыву">Дневной призыв</option>
+                                <option value="вечернему призыву">Вечерний призыв</option>
+                                <option value="электронной заявке">Электронная заявка</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="cadre-prizyv-container">
+                        <!-- Заполняется через JS (27 блоков) -->
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button id="cadre-submit-btn" onclick="generateCadreResponse()" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-orange-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        Сформировать аудит
+                    </button>
+                </div>
+            </section>
+
+            <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-purple-500" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                            <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+                        </svg>
+                        Результат
+                    </h2>
+                    <button onclick="copyToClipboard('cadreOutputText')" class="text-sm bg-zinc-700 hover:bg-zinc-600 text-zinc-200 py-1.5 px-4 rounded-lg transition-colors flex items-center gap-1 border border-zinc-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        Скопировать
+                    </button>
+                </div>
+                <textarea id="cadreOutputText" rows="10" readonly class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-emerald-400 font-mono text-sm focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors resize-y selection:bg-purple-900 selection:text-white"></textarea>
+            </section>
+        </div>
+
         <!-- Dismiss Tab Content -->
         <div id="tab-dismiss" class="space-y-6 hidden">
-            <!-- Input Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50 space-y-4">
                 <h2 class="text-xl font-semibold text-zinc-100 mb-2 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-500" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
                     </svg>
-                    Данные рапорта (Увольнение)
+                    Данные рапорта на увольнение
                 </h2>
                 
                 <div>
@@ -142,9 +243,15 @@
                     <textarea id="dismissReportText" rows="6" placeholder="Вставьте скопированный текст рапорта сюда..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-3 text-zinc-100 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors resize-y"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-zinc-400 mb-1">Ссылка на рапорт</label>
-                    <input type="text" id="dismissApprovalLink" placeholder="https://discord.com/..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-1">Ссылка на рапорт</label>
+                        <input type="text" id="dismissApprovalLink" placeholder="https://discord.com/..." class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-1">Тег увольняющегося (если нет в тексте)</label>
+                        <input type="text" id="dismissManualTargetTag" placeholder="1234567890" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-4 py-2 text-zinc-100 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-colors">
+                    </div>
                 </div>
 
                 <div class="pt-4">
@@ -157,7 +264,6 @@
                 </div>
             </section>
 
-            <!-- Output Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -180,17 +286,16 @@
 
         <!-- Audit Tab Content -->
         <div id="tab-audit" class="space-y-6 hidden">
-            <!-- Input Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50 space-y-4">
                 <h2 class="text-xl font-semibold text-zinc-100 mb-4 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                     </svg>
-                    Запросы на аудит склада
+                    Запросы на выдачу склада
                 </h2>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="audit-container">
-                    <!-- Будет заполнено через JS, чтобы не дублировать HTML -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="audit-container">
+                    <!-- Заполняется через JS (9 блоков) -->
                 </div>
 
                 <div class="pt-4">
@@ -203,7 +308,6 @@
                 </div>
             </section>
 
-            <!-- Output Section -->
             <section class="bg-zinc-800 rounded-2xl p-6 shadow-xl border border-zinc-700/50">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-semibold text-zinc-100 flex items-center gap-2">
@@ -233,22 +337,24 @@
     </div>
 
     <script>
-        // Initialize App
+        // Инициализация
         document.addEventListener('DOMContentLoaded', () => {
             loadSettings();
-            generateAuditBlocks(); // Генерируем 6 полей для аудита
+            generateAuditBlocks(); 
+            generateCadrePrizyvBlocks();
             
-            // Auto-save settings on input change
             const settingsInputs = ['myDiscord', 'myName', 'myStatic'];
             settingsInputs.forEach(id => {
                 document.getElementById(id).addEventListener('input', saveSettings);
             });
 
-            // Auto-format date input (DD.MM)
+            document.getElementById('includePromoDate').addEventListener('change', saveSettings);
+            document.getElementById('globalPrizyvType').addEventListener('change', saveSettings);
+
             const dateInput = document.getElementById('lastPromoDate');
             if (dateInput) {
                 dateInput.addEventListener('input', function(e) {
-                    let val = e.target.value.replace(/\D/g, ''); // Удаляем всё кроме цифр
+                    let val = e.target.value.replace(/\D/g, ''); 
                     if (val.length > 2) {
                         val = val.substring(0, 2) + '.' + val.substring(2, 4);
                     }
@@ -257,10 +363,133 @@
             }
         });
 
-        // Generate 6 blocks for Audit tab
+        // Функция Московского времени
+        function getMskDate(offsetDays = 0) {
+            const d = new Date();
+            const utc = d.getTime() + (d.getTimezoneOffset() * 60000);
+            const mskDate = new Date(utc + (3600000 * 3));
+            mskDate.setDate(mskDate.getDate() + offsetDays);
+            return mskDate;
+        }
+
+        function formatToDDMMYYYY(dateObj) {
+            const dd = String(dateObj.getDate()).padStart(2, '0');
+            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const yyyy = dateObj.getFullYear();
+            return `${dd}.${mm}.${yyyy}`;
+        }
+
+        function formatDiscordTag(tagRaw) {
+            if (!tagRaw || typeof tagRaw !== 'string') return null;
+            const tag = tagRaw.trim();
+            if (tag === '') return null;
+            
+            const digits = tag.match(/\d+/);
+            if (digits) {
+                return `<@${digits[0]}>`;
+            }
+            return null;
+        }
+
+        function extractFirstLastName(rawNameString) {
+            if (!rawNameString) return 'Неизвестно';
+            let cleanStr = rawNameString.replace(/(?:гвардии|гв\.?|младшего|младший|мл\.?|старшего|старший|ст\.?|сержанта?|рядового|рядовой|ефрейтора?|прапорщика?|лейтенанта?|капитана?|майора?|подполковника?|полковника?|генерал-майора?)/gi, '').trim();
+            const words = cleanStr.split(/\s+/).filter(w => w.length > 0);
+            return words.slice(0, 2).join(' ') || 'Неизвестно';
+        }
+
+        function toggleDateInput() {
+            const checkbox = document.getElementById('includePromoDate');
+            const container = document.getElementById('dateInputContainer');
+            if (checkbox.checked) {
+                container.classList.remove('hidden');
+                container.classList.add('block');
+            } else {
+                container.classList.remove('block');
+                container.classList.add('hidden');
+            }
+        }
+
+        function updatePromoTheme(dept) {
+            const icon = document.getElementById('promo-icon');
+            const submitBtn = document.getElementById('promo-submit-btn');
+            const inputs = [
+                document.getElementById('reportText'), 
+                document.getElementById('approvalLink'), 
+                document.getElementById('lastPromoDate'),
+                document.getElementById('manualTargetTag')
+            ];
+            const mainTabBtn = document.getElementById('btn-promo');
+            const checkbox = document.getElementById('includePromoDate');
+
+            icon.className = "h-5 w-5";
+            inputs.forEach(el => {
+                if(!el) return;
+                el.classList.remove('focus:border-emerald-500', 'focus:ring-emerald-500', 'focus:border-orange-500', 'focus:ring-orange-500');
+            });
+
+            if (dept === 'ROiO') {
+                icon.classList.add("text-orange-500");
+                inputs.forEach(el => { if(el) el.classList.add('focus:border-orange-500', 'focus:ring-orange-500'); });
+                checkbox.classList.remove('accent-emerald-600');
+                checkbox.classList.add('accent-orange-600');
+                submitBtn.className = "w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-orange-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2";
+                if (!document.getElementById('tab-promo').classList.contains('hidden')) {
+                    mainTabBtn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all bg-orange-600 whitespace-nowrap";
+                }
+            } else { 
+                icon.classList.add("text-emerald-500");
+                inputs.forEach(el => { if(el) el.classList.add('focus:border-emerald-500', 'focus:ring-emerald-500'); });
+                checkbox.classList.remove('accent-orange-600');
+                checkbox.classList.add('accent-emerald-600');
+                submitBtn.className = "w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-emerald-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2";
+                if (!document.getElementById('tab-promo').classList.contains('hidden')) {
+                    mainTabBtn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all bg-emerald-600 whitespace-nowrap";
+                }
+            }
+        }
+
+        function updateCadreTheme(dept) {
+            const icon = document.getElementById('cadre-icon');
+            const submitBtn = document.getElementById('cadre-submit-btn');
+            const standardInputs = [
+                document.getElementById('cadreReportText')
+            ];
+            const mainTabBtn = document.getElementById('btn-cadre');
+
+            const standardDiv = document.getElementById('cadre-standard-inputs');
+            const prizyvDiv = document.getElementById('cadre-prizyv-inputs');
+
+            icon.className = "h-5 w-5";
+            standardInputs.forEach(el => {
+                if(!el) return;
+                el.classList.remove('focus:border-emerald-500', 'focus:ring-emerald-500', 'focus:border-orange-500', 'focus:ring-orange-500', 'focus:border-blue-500', 'focus:ring-blue-500');
+            });
+
+            if (dept === 'ROiO') {
+                standardDiv.classList.remove('hidden');
+                prizyvDiv.classList.add('hidden');
+                icon.classList.add('text-orange-500');
+                standardInputs.forEach(el => { if(el) el.classList.add('focus:border-orange-500', 'focus:ring-orange-500'); });
+                submitBtn.className = "w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-orange-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2";
+                if (!document.getElementById('tab-cadre').classList.contains('hidden')) {
+                    mainTabBtn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all bg-orange-600 whitespace-nowrap";
+                }
+            } else if (dept === 'Prizyv') {
+                standardDiv.classList.add('hidden');
+                prizyvDiv.classList.remove('hidden');
+                icon.classList.add('text-blue-500');
+                submitBtn.className = "w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg shadow-blue-900/20 transition-all active:scale-[0.99] flex justify-center items-center gap-2";
+                if (!document.getElementById('tab-cadre').classList.contains('hidden')) {
+                    mainTabBtn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all bg-blue-600 whitespace-nowrap";
+                }
+            }
+        }
+
+        // Блоки для аудита склада (9 штук)
         function generateAuditBlocks() {
             const container = document.getElementById('audit-container');
-            for(let i = 1; i <= 6; i++) {
+            for(let i = 1; i <= 9; i++) {
                 const block = document.createElement('div');
                 block.className = 'p-4 bg-zinc-900/50 rounded-xl border border-zinc-700/50 space-y-3';
                 block.innerHTML = `
@@ -277,15 +506,26 @@
             }
         }
 
-        // Tab Switching Logic
-        function switchTab(tabId) {
-            const tabs = ['promo', 'dismiss', 'audit'];
-            const btnColors = {
-                'promo': 'bg-blue-600',
-                'dismiss': 'bg-red-600',
-                'audit': 'bg-yellow-600'
-            };
+        // Блоки для призыва в кадровом (27 штук)
+        function generateCadrePrizyvBlocks() {
+            const container = document.getElementById('cadre-prizyv-container');
+            container.innerHTML = '';
+            for(let i = 1; i <= 27; i++) {
+                const block = document.createElement('div');
+                block.className = 'p-4 bg-zinc-900/50 rounded-xl border border-blue-900/50 space-y-3';
+                block.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-400 mb-1">Текст заявки #${i}</label>
+                        <textarea id="cadrePrizyvText${i}" rows="3" placeholder="1. Имя Фамилия 000-000&#10;2. Звание" class="w-full bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-zinc-100 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 resize-y text-sm transition-colors"></textarea>
+                    </div>
+                `;
+                container.appendChild(block);
+            }
+        }
 
+        function switchTab(tabId) {
+            const tabs = ['promo', 'cadre', 'dismiss', 'audit'];
+            
             tabs.forEach(tab => {
                 const btn = document.getElementById(`btn-${tab}`);
                 const content = document.getElementById(`tab-${tab}`);
@@ -293,21 +533,39 @@
                 if (tab === tabId) {
                     content.classList.remove('hidden');
                     content.classList.add('block');
-                    btn.className = `flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all ${btnColors[tab]}`;
+                    
+                    let colorClass = 'bg-orange-600';
+                    if (tab === 'promo') {
+                        const dept = document.querySelector('input[name="department"]:checked').value;
+                        colorClass = dept === 'ROiO' ? 'bg-orange-600' : 'bg-emerald-600';
+                    } else if (tab === 'cadre') {
+                        const dept = document.querySelector('input[name="cadreDepartment"]:checked').value;
+                        if (dept === 'ROiO') colorClass = 'bg-orange-600';
+                        else if (dept === 'Prizyv') colorClass = 'bg-blue-600';
+                    } else if (tab === 'dismiss') {
+                        colorClass = 'bg-red-600';
+                    } else if (tab === 'audit') {
+                        colorClass = 'bg-yellow-600';
+                    }
+
+                    btn.className = `flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-white shadow transition-all ${colorClass} whitespace-nowrap`;
                 } else {
                     content.classList.remove('block');
                     content.classList.add('hidden');
-                    btn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all";
+                    btn.className = "flex-1 py-2.5 px-4 text-sm font-medium rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-700/50 transition-all whitespace-nowrap";
                 }
             });
         }
 
-        // Local Storage Management
         function saveSettings() {
             const settings = {
                 myDiscord: document.getElementById('myDiscord').value,
                 myName: document.getElementById('myName').value,
-                myStatic: document.getElementById('myStatic').value
+                myStatic: document.getElementById('myStatic').value,
+                includePromoDate: document.getElementById('includePromoDate').checked,
+                promoDepartment: document.querySelector('input[name="department"]:checked').value,
+                cadreDepartment: document.querySelector('input[name="cadreDepartment"]:checked').value,
+                globalPrizyvType: document.getElementById('globalPrizyvType').value
             };
             localStorage.setItem('reportGeneratorSettings', JSON.stringify(settings));
         }
@@ -320,21 +578,33 @@
                     document.getElementById('myDiscord').value = settings.myDiscord || '';
                     document.getElementById('myName').value = settings.myName || '';
                     document.getElementById('myStatic').value = settings.myStatic || '';
+                    
+                    if (settings.hasOwnProperty('includePromoDate')) {
+                        document.getElementById('includePromoDate').checked = settings.includePromoDate;
+                        toggleDateInput(); 
+                    }
+                    if (settings.hasOwnProperty('promoDepartment')) {
+                        document.querySelector(`input[name="department"][value="${settings.promoDepartment}"]`).checked = true;
+                        updatePromoTheme(settings.promoDepartment);
+                    }
+                    if (settings.hasOwnProperty('cadreDepartment')) {
+                        let dep = settings.cadreDepartment;
+                        // Страховка: если у пользователя было сохранено ВА из прошлой версии
+                        if (dep === 'VA') dep = 'ROiO';
+                        
+                        const targetRadio = document.querySelector(`input[name="cadreDepartment"][value="${dep}"]`);
+                        if(targetRadio) targetRadio.checked = true;
+                        updateCadreTheme(dep);
+                    }
+                    if (settings.hasOwnProperty('globalPrizyvType')) {
+                        document.getElementById('globalPrizyvType').value = settings.globalPrizyvType;
+                    }
                 } catch (e) {
                     console.error("Failed to parse settings", e);
                 }
             }
         }
 
-        // Date Formatting Helper
-        function formatToDDMMYYYY(dateObj) {
-            const dd = String(dateObj.getDate()).padStart(2, '0');
-            const mm = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const yyyy = dateObj.getFullYear();
-            return `${dd}.${mm}.${yyyy}`;
-        }
-
-        // Toast Notification System
         function showToast(message, type = 'success') {
             const toast = document.getElementById('toast');
             const toastMessage = document.getElementById('toastMessage');
@@ -350,59 +620,117 @@
                 toastIcon.innerHTML = `<svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>`;
             }
 
-            // Hide after 3 seconds
             setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
 
-        // Main Generation Logic (Promo)
+        const rankMap = [
+            { keys: ["младший лейтенант", "младшего лейтенанта", "мл. лейтенант", "мл.лейтенант", "мл. лейтенанта", "мл.лейтенанта", "мл лейтенант", "мл лейтенанта"], next: "Гв. Лейтенант" },
+            { keys: ["старший лейтенант", "старшего лейтенанта", "ст. лейтенант", "ст.лейтенант", "ст. лейтенанта", "ст.лейтенанта", "ст лейтенант", "ст лейтенанта"], next: "Гв. Капитан" },
+            { keys: ["старший прапорщик", "старшего прапорщика", "ст. прапорщик", "ст.прапорщик", "ст. прапорщика", "ст.прапорщика", "ст прапорщик", "ст прапорщика"], next: "Гв. Младший лейтенант" },
+            { keys: ["младший сержант", "младшего сержанта", "мл. сержант", "мл.сержант", "мл. сержанта", "мл.сержанта", "мл сержант", "мл сержанта"], next: "Гв. Сержант" },
+            { keys: ["старший сержант", "старшего сержанта", "ст. сержант", "ст.сержант", "ст. сержанта", "ст.сержанта", "ст сержант", "ст сержанта"], next: "Гв. Старшина" },
+            { keys: ["генерал-майор", "генерал-майора"], next: "Генерал-лейтенант" },
+            { keys: ["подполковник", "подполковника"], next: "Гв. Полковник" },
+            { keys: ["прапорщик", "прапорщика"], next: "Гв. Старший прапорщик" },
+            { keys: ["лейтенант", "лейтенанта"], next: "Гв. Старший лейтенант" },
+            { keys: ["полковник", "полковника"], next: "Гв. Генерал-майор" },
+            { keys: ["капитан", "капитана"], next: "Гв. Майор" },
+            { keys: ["сержант", "сержанта"], next: "Гв. Старший сержант" },
+            { keys: ["ефрейтор", "ефрейтора"], next: "Гв. Младший сержант" },
+            { keys: ["старшина", "старшины", "старшину"], next: "Гв. Прапорщик" },
+            { keys: ["майор", "майора"], next: "Гв. Подполковник" },
+            { keys: ["рядовой", "рядового"], next: "Гв. Ефрейтор" }
+        ];
+
+        // -------------------------
+        // ГЕНЕРАЦИЯ ПОВЫШЕНИЯ
+        // -------------------------
         function generatePromoResponse() {
-            let myDiscord = document.getElementById('myDiscord').value.trim() || '<@МойТег>';
-            if (myDiscord.startsWith('@')) {
-                myDiscord = `<${myDiscord}>`;
-            }
+            let myDiscordRaw = document.getElementById('myDiscord').value;
+            let myDiscord = formatDiscordTag(myDiscordRaw) || '@';
+            
             const myName = document.getElementById('myName').value.trim() || 'Имя';
             const myStatic = document.getElementById('myStatic').value.trim() || 'Статик';
 
             const reportText = document.getElementById('reportText').value;
             const approvalLink = document.getElementById('approvalLink').value.trim() || '';
             const lastPromoDateInput = document.getElementById('lastPromoDate').value.trim();
+            const includeRule5 = document.getElementById('includePromoDate').checked;
 
             if (!reportText.trim()) {
                 showToast('Текст рапорта пуст!', 'error');
                 return;
             }
 
-            const tagMatch = reportText.match(/Рапорт\s*<?(@\d+)>?/i);
-            const applicantDiscord = tagMatch ? `<${tagMatch[1]}>` : '<@ТегНеНайден>';
-
-            const nameMatch = reportText.match(/Я,\s*([^,]+),\s*находящийся/i);
-            const applicantName = nameMatch ? nameMatch[1].trim() : 'Неизвестно';
-
+            const department = document.querySelector('input[name="department"]:checked').value;
+            
+            let parsedTag = null;
+            let applicantName = 'Неизвестно';
             let applicantStatic = '000-000';
-            const specificStaticMatch = reportText.match(/удостоверения[\s\S]*?(\d{3}-\d{3})/i);
-            if (specificStaticMatch) {
-                applicantStatic = specificStaticMatch[1];
-            } else {
-                const fallbackStaticMatch = reportText.match(/\b\d{3}-\d{3}\b/);
-                if (fallbackStaticMatch) {
-                    applicantStatic = fallbackStaticMatch[0];
+            let newRank = 'Звание';
+
+            if (department === 'VA') {
+                let currentRankFound = false;
+                const lowerText = reportText.toLowerCase().replace(/\s+/g, ' '); 
+
+                for (let i = 0; i < rankMap.length; i++) {
+                    for (let j = 0; j < rankMap[i].keys.length; j++) {
+                        if (lowerText.includes(rankMap[i].keys[j])) {
+                            newRank = rankMap[i].next;
+                            currentRankFound = true;
+                            break;
+                        }
+                    }
+                    if (currentRankFound) break;
                 }
+
+                const fromLineMatch = reportText.match(/От:\s*.*?(?:Гвардии|Гв\.?)?\s*(.*?)\s*(?:\||,|-)?\s*(\d{3}-\d{3})(.*)/i);
+                if (fromLineMatch) {
+                    applicantName = extractFirstLastName(fromLineMatch[1].replace(/\|/g, ''));
+                    applicantStatic = fromLineMatch[2];
+                    
+                    const remainder = fromLineMatch[3];
+                    const tagMatchVA = remainder.match(/<@&?(\d+)>/) || remainder.match(/@(\d+)/) || remainder.match(/\b(\d{15,20})\b/);
+                    if (tagMatchVA) parsedTag = `<@${tagMatchVA[1]}>`;
+                } else {
+                    const fallbackStaticMatch = reportText.match(/\b\d{3}-\d{3}\b/);
+                    if (fallbackStaticMatch) applicantStatic = fallbackStaticMatch[0];
+                    
+                    const nameMatchVA = reportText.match(/(?:Гвардии|Гв\.?)\s+(?:[А-Яа-яЁё\.-]+\s+){1,3}([А-Яа-яЁё]+\s+[А-Яа-яЁё]+(?:\s+[А-Яа-яЁё]+)?)(?:\s*,|\s+прошу|\|)/i);
+                    if (nameMatchVA) applicantName = extractFirstLastName(nameMatchVA[1]);
+                }
+
+            } else {
+                const tagMatchROiO = reportText.match(/Рапорт\s*(?:<@&?)?@?(\d+)>?/i);
+                if (tagMatchROiO) parsedTag = `<@${tagMatchROiO[1]}>`;
+
+                const nameMatch = reportText.match(/Я,\s*([^,]+),\s*находящийся/i);
+                if (nameMatch) {
+                    applicantName = extractFirstLastName(nameMatch[1]);
+                }
+
+                const specificStaticMatch = reportText.match(/удостоверения[\s\S]*?(\d{3}-\d{3})/i);
+                if (specificStaticMatch) {
+                    applicantStatic = specificStaticMatch[1];
+                } else {
+                    const fallbackStaticMatch = reportText.match(/\b\d{3}-\d{3}\b/);
+                    if (fallbackStaticMatch) applicantStatic = fallbackStaticMatch[0];
+                }
+
+                const rankMatch = reportText.match(/воинского звания\s+(.+?)\s+в связи/i);
+                newRank = rankMatch ? rankMatch[1].trim() : 'Звание';
+                newRank = newRank.replace(/Гвардии/ig, 'Гв.');
             }
 
-            if (!nameMatch || applicantStatic === '000-000' || !tagMatch) {
-                showToast('Не удалось найти все данные в тексте.', 'error');
-            }
+            let manualTagRaw = document.getElementById('manualTargetTag').value;
+            let manualTag = formatDiscordTag(manualTagRaw);
+            let applicantDiscord = parsedTag || manualTag || '@';
 
-            const rankMatch = reportText.match(/воинского звания\s+(.+?)\s+в связи/i);
-            let newRank = rankMatch ? rankMatch[1].trim() : 'Звание';
-            newRank = newRank.replace(/Гвардии/ig, 'Гв.');
-
-            const today = new Date();
-            const tomorrow = new Date(today);
-            tomorrow.setDate(tomorrow.getDate() + 1);
+            const today = getMskDate();
+            const tomorrow = getMskDate(1);
 
             const todayStrFull = formatToDDMMYYYY(today);
             const ddToday = String(today.getDate()).padStart(2, '0');
@@ -421,24 +749,109 @@
                 rule5Text = `**Посмотреть, когда был повышен, и повысить, если не повышался сегодня. Записать в таблицу, поменять ник на сервере, поменять роли**`;
             }
 
-            const finalOutput = [
+            let outputArr = [
                 `1. ${myDiscord} // ${myName} ${myStatic}`,
                 `2. ${applicantDiscord} // ${applicantName} ${applicantStatic}`,
                 `3. Повышен до звания ${newRank}${approvalLink ? ', Согласно - ' + approvalLink : ''}`,
-                `4. ${todayStrFull}`,
-                `5. ${rule5Text}`
-            ].join('\n');
+                `4. ${todayStrFull}`
+            ];
+            if (includeRule5) outputArr.push(`5. ${rule5Text}`);
 
-            document.getElementById('outputText').value = finalOutput;
-            showToast('Отчет на повышение сформирован!', 'success');
+            document.getElementById('outputText').value = outputArr.join('\n');
+            copyToClipboard('outputText', true);
         }
 
-        // Dismiss Generation Logic
-        function generateDismissResponse() {
-            let myDiscord = document.getElementById('myDiscord').value.trim() || '<@МойТег>';
-            if (myDiscord.startsWith('@')) {
-                myDiscord = `<${myDiscord}>`;
+        // -------------------------
+        // ГЕНЕРАЦИЯ КАДРОВОГО АУДИТА
+        // -------------------------
+        function generateCadreResponse() {
+            let myDiscordRaw = document.getElementById('myDiscord').value;
+            let myDiscord = formatDiscordTag(myDiscordRaw) || '@';
+            const myName = document.getElementById('myName').value.trim() || 'Имя';
+            const myStatic = document.getElementById('myStatic').value.trim() || 'Статик';
+
+            const department = document.querySelector('input[name="cadreDepartment"]:checked').value;
+            const todayStrFull = formatToDDMMYYYY(getMskDate());
+            
+            // Если выбран ПРИЗЫВ
+            if (department === 'Prizyv') {
+                const globalRecruitType = document.getElementById('globalPrizyvType').value;
+                let results = [];
+                let hasContent = false;
+
+                for (let i = 1; i <= 27; i++) {
+                    const text = document.getElementById(`cadrePrizyvText${i}`).value.trim();
+                    
+                    if (!text) continue;
+                    hasContent = true;
+
+                    const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+                    let tName = 'Имя Фамилия';
+                    let tStatic = '000-000';
+                    let tRank = 'Рядовой';
+
+                    if (lines.length > 0) {
+                        const staticMatch = lines[0].match(/\d{3}-\d{3}/);
+                        if (staticMatch) {
+                            tStatic = staticMatch[0];
+                            const beforeStatic = lines[0].substring(0, staticMatch.index).replace(/1\./, '').trim();
+                            tName = extractFirstLastName(beforeStatic) || 'Имя Фамилия';
+                        }
+                    }
+                    if (lines.length > 1) {
+                        let cleanRank = lines[1].replace(/2\./, '').replace(/\(.*?\)/g, '').trim();
+                        if (cleanRank) {
+                            tRank = cleanRank.charAt(0).toUpperCase() + cleanRank.slice(1).toLowerCase();
+                        }
+                    }
+
+                    const line1 = `1. ${myDiscord} // ${myName} ${myStatic}`;
+                    const line2 = `2. ${tName} ${tStatic}`;
+                    const line3 = `3. принят по ${globalRecruitType} на звание гв. ${tRank}`;
+                    const line4 = `4. ${todayStrFull}`;
+
+                    results.push([line1, line2, line3, line4].join('\n'));
+                }
+
+                if (!hasContent) {
+                    showToast('Заполните хотя бы один запрос призыва!', 'error');
+                    return;
+                }
+
+                document.getElementById('cadreOutputText').value = results.join('\n\n');
+                copyToClipboard('cadreOutputText', true);
+                return;
             }
+
+            // Иначе стандартный алгоритм РОиО 
+            const reportText = document.getElementById('cadreReportText').value;
+
+            if (!reportText.trim()) {
+                showToast('Текст скопированного отчета пуст!', 'error');
+                return;
+            }
+
+            const line2Match = reportText.match(/(?:^|\n)[\u200B\s]*2\.\s*(.+)/);
+            const line3Match = reportText.match(/(?:^|\n)[\u200B\s]*3\.\s*(.+)/);
+
+            const line2 = line2Match ? `2. ${line2Match[1].trim()}` : '2. Ошибка: не найден 2 пункт во входных данных';
+            const line3 = line3Match ? `3. ${line3Match[1].trim()}` : '3. Ошибка: не найден 3 пункт во входных данных';
+
+            const line1 = `1. ${myDiscord} // ${myName} ${myStatic}`;
+            const line4 = `4. ${todayStrFull}`;
+
+            let outputArr = [line1, line2, line3, line4];
+
+            document.getElementById('cadreOutputText').value = outputArr.join('\n');
+            copyToClipboard('cadreOutputText', true);
+        }
+
+        // -------------------------
+        // ГЕНЕРАЦИЯ УВОЛЬНЕНИЯ
+        // -------------------------
+        function generateDismissResponse() {
+            let myDiscordRaw = document.getElementById('myDiscord').value;
+            let myDiscord = formatDiscordTag(myDiscordRaw) || '@';
             const myName = document.getElementById('myName').value.trim() || 'Имя';
             const myStatic = document.getElementById('myStatic').value.trim() || 'Статик';
 
@@ -450,59 +863,65 @@
                 return;
             }
 
-            const matchData = reportText.match(/Я\s+([А-Яа-яЁёA-Za-z\s]+?)\s*(?:\||,|-)?\s*(\d{3}-\d{3})/i);
-            
+            const staticMatch = reportText.match(/\d{3}-\d{3}/);
             let applicantName = 'Имя Фамилия';
             let applicantStatic = '000-000';
             
-            if (matchData) {
-                applicantName = matchData[1].trim();
-                applicantStatic = matchData[2];
+            if (staticMatch) {
+                applicantStatic = staticMatch[0];
+                // Берем весь текст до статика, убираем знаки препинания и слово "Я"
+                let textBeforeStatic = reportText.substring(0, staticMatch.index).replace(/[\|,\-]/g, ' ').trim();
+                textBeforeStatic = textBeforeStatic.replace(/(?:^|\s)Я(?:\s|$)/gi, ' ').trim();
+                
+                const words = textBeforeStatic.split(/\s+/).filter(w => w.length > 0);
+                
+                // Забираем ровно два последних слова перед статиком (Имя и Фамилия)
+                if (words.length >= 2) {
+                    applicantName = words.slice(-2).join(' ');
+                } else if (words.length === 1) {
+                    applicantName = words[0];
+                }
             } else {
                 showToast('Не удалось автоматически найти Имя и Статик.', 'error');
             }
 
-            const today = new Date();
-            const todayStrFull = formatToDDMMYYYY(today);
+            let manualTagRaw = document.getElementById('dismissManualTargetTag').value;
+            let applicantDiscord = formatDiscordTag(manualTagRaw) || '@';
+
+            const todayStrFull = formatToDDMMYYYY(getMskDate());
 
             const finalOutput = [
                 `1. ${myDiscord} // ${myName} ${myStatic}`,
-                `2. @ // ${applicantName} ${applicantStatic}`,
+                `2. ${applicantDiscord} // ${applicantName} ${applicantStatic}`,
                 `3. Уволен по СЖ, согласно ${dismissApprovalLink}`,
                 `4. ${todayStrFull}`
             ].join('\n');
 
             document.getElementById('dismissOutputText').value = finalOutput;
-            showToast('Отчет на увольнение сформирован!', 'success');
+            copyToClipboard('dismissOutputText', true);
         }
 
-        // Audit Generation Logic
+        // -------------------------
+        // ГЕНЕРАЦИЯ АУДИТА СКЛАДА
+        // -------------------------
         function generateAuditResponse() {
-            let myDiscord = document.getElementById('myDiscord').value.trim() || '<@МойТег>';
-            if (myDiscord.startsWith('@')) {
-                myDiscord = `<${myDiscord}>`;
-            }
-            const myName = document.getElementById('myName').value.trim() || 'Имя';
-            const myStatic = document.getElementById('myStatic').value.trim() || 'Статик';
-            
-            const today = new Date();
-            const todayStrFull = formatToDDMMYYYY(today);
+            let myDiscordRaw = document.getElementById('myDiscord').value;
+            let myDiscord = formatDiscordTag(myDiscordRaw) || '@';
+            const todayStrFull = formatToDDMMYYYY(getMskDate());
 
             let results = [];
             let hasContent = false;
 
-            for (let i = 1; i <= 6; i++) {
+            for (let i = 1; i <= 9; i++) {
                 const text = document.getElementById(`auditText${i}`).value.trim();
                 const link = document.getElementById(`auditLink${i}`).value.trim();
 
-                if (!text) continue; // Если окно текста пустое, пропускаем
+                if (!text) continue; 
                 hasContent = true;
 
-                // Парсим первый встречный Discord-тег
-                const tagMatch = text.match(/@\d+/);
-                const targetTag = tagMatch ? `<${tagMatch[0]}>` : '<@ТегНеНайден>';
+                const tagMatchRaw = text.match(/<@&?(\d+)>/) || text.match(/@(\d+)/) || text.match(/\b(\d{15,20})\b/);
+                let targetTag = tagMatchRaw ? formatDiscordTag(tagMatchRaw[0]) : '@';
 
-                // Формируем 4 пункта
                 const line1 = `1. ${myDiscord}`;
                 const line2 = `2. ${targetTag}`;
                 const line3 = `3. ${link}`;
@@ -516,30 +935,33 @@
                 return;
             }
 
-            // Объединяем результаты пустой строкой
             document.getElementById('auditOutputText').value = results.join('\n\n');
-            showToast('Отчет по аудиту сформирован!', 'success');
+            copyToClipboard('auditOutputText', true);
         }
 
-        // Clipboard Logic
-        function copyToClipboard(elementId) {
+        // -------------------------
+        // УЛУЧШЕННОЕ КОПИРОВАНИЕ
+        // -------------------------
+        function copyToClipboard(elementId, auto = false) {
             const outputText = document.getElementById(elementId);
             if (!outputText.value) {
-                showToast('Нет текста для копирования', 'error');
+                if (!auto) showToast('Нет текста для копирования', 'error');
                 return;
             }
 
             outputText.select();
             outputText.setSelectionRange(0, 99999); 
 
+            const successMsg = auto ? 'Отчет сформирован и скопирован!' : 'Скопировано в буфер!';
+
             try {
                 if (navigator.clipboard && window.isSecureContext) {
                     navigator.clipboard.writeText(outputText.value).then(() => {
-                        showToast('Скопировано в буфер!', 'success');
+                        showToast(successMsg, 'success');
                     });
                 } else {
                     document.execCommand('copy');
-                    showToast('Скопировано в буфер!', 'success');
+                    showToast(successMsg, 'success');
                 }
             } catch (err) {
                 showToast('Ошибка при копировании', 'error');
