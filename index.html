@@ -704,15 +704,19 @@
                 }
 
             } else {
-                const tagMatchROiO = reportText.match(/Рапорт\s*(?:<@&?)?@?(\d+)>?/i);
+                // Ищет тег после "Автор:" (новый шаблон) или "Рапорт" (старый шаблон)
+                const tagMatchROiO = reportText.match(/(?:Автор:|Рапорт)\s*(?:<@&?)?@?(\d+)>?/i);
                 if (tagMatchROiO) parsedTag = `<@${tagMatchROiO[1]}>`;
 
+                // Ищет имя и очищает его от ** и [ ]
                 const nameMatch = reportText.match(/Я,\s*([^,]+),\s*находящийся/i);
                 if (nameMatch) {
-                    applicantName = extractFirstLastName(nameMatch[1]);
+                    const cleanName = nameMatch[1].replace(/[\*\[\]]/g, '').trim();
+                    applicantName = extractFirstLastName(cleanName);
                 }
 
-                const specificStaticMatch = reportText.match(/удостоверения[\s\S]*?(\d{3}-\d{3})/i);
+                // Понимает и "удостоверение", и "удостоверения"
+                const specificStaticMatch = reportText.match(/удостоверени[ея][\s\S]*?(\d{3}-\d{3})/i);
                 if (specificStaticMatch) {
                     applicantStatic = specificStaticMatch[1];
                 } else {
@@ -720,9 +724,12 @@
                     if (fallbackStaticMatch) applicantStatic = fallbackStaticMatch[0];
                 }
 
-                const rankMatch = reportText.match(/воинского звания\s+(.+?)\s+в связи/i);
-                newRank = rankMatch ? rankMatch[1].trim() : 'Звание';
-                newRank = newRank.replace(/Гвардии/ig, 'Гв.');
+                // Считывает новое звание до конца предложения (не обрезая точку в "СТ.Сержант") и чистит ** и [ ]
+                const rankMatch = reportText.match(/воинского звания\s+(.+?)(?:\s+в связи|\.(?:\s|$)|\r?\n|$)/i);
+                if (rankMatch) {
+                    newRank = rankMatch[1].replace(/[\*\[\]]/g, '').trim();
+                    newRank = newRank.replace(/Гвардии/ig, 'Гв.');
+                }
             }
 
             let manualTagRaw = document.getElementById('manualTargetTag').value;
