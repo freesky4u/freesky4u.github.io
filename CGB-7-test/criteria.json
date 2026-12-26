@@ -1,0 +1,184 @@
+{
+  "templates": {
+    "pmp": "Оказать {n} ПМП",
+    "tablets": "Выдать {n} {unit}",
+    "supplies": "Выполнить {n} {unit}",
+    "patrol": "Патруль по области {minutes} {unit}"
+  },
+  "rows": [
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 10
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 10
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": false,
+        "text": "Прослушать лекцию",
+        "url": ""
+      },
+      "exam": {
+        "enabled": false,
+        "text": "Сдать экзамен",
+        "url": ""
+      }
+    },
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 10
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 20
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": false,
+        "text": "Прослушать лекцию",
+        "url": ""
+      },
+      "exam": {
+        "enabled": false,
+        "text": "Сдать экзамен",
+        "url": ""
+      }
+    },
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 17
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 25
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": true,
+        "text": "Прослушать лекцию на тему \"Правила выдачи мед. книжок\"",
+        "url": "https://discord.com/channels/1367600737579958312/1367601131068592238"
+      },
+      "exam": {
+        "enabled": true,
+        "text": "Сдать экзамен на \"Выдача мед. книжки\"",
+        "url": "https://discord.com/channels/1367600737579958312/1529939411033133197"
+      }
+    },
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 20
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 35
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": false,
+        "text": "Прослушать лекцию",
+        "url": ""
+      },
+      "exam": {
+        "enabled": false,
+        "text": "Сдать экзамен",
+        "url": ""
+      }
+    },
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 25
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 40
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": true,
+        "text": "Прослушать лекцию на тему \"Правила выдачи справок от нарколога\"",
+        "url": "https://discord.com/channels/1367600737579958312/1392277419225780264"
+      },
+      "exam": {
+        "enabled": true,
+        "text": "Сдать экзамен на \"Выдача справок от нарколога\"",
+        "url": "https://discord.com/channels/1367600737579958312/1529939411033133197"
+      }
+    },
+    {
+      "pmp": {
+        "enabled": true,
+        "count": 30
+      },
+      "tablets": {
+        "enabled": true,
+        "count": 50
+      },
+      "supplies": {
+        "enabled": false,
+        "count": 1
+      },
+      "patrol": {
+        "enabled": true,
+        "minutes": 60,
+        "interval": 20
+      },
+      "lecture": {
+        "enabled": false,
+        "text": "Прослушать лекцию",
+        "url": ""
+      },
+      "exam": {
+        "enabled": false,
+        "text": "Сдать экзамен",
+        "url": ""
+      }
+    }
+  ]
+}
