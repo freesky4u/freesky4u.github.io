@@ -105,7 +105,7 @@
 </header>
 <div class="test-banner"><b>Тестовая версия.</b> Рабочий CGB-7 не изменён. Критерии загружаются из общего файла GitHub; изменения редактора остаются черновиком до публикации. Пароль мастер-аккаунта демонстрационный.</div>
 <nav class="test-nav" aria-label="Разделы генератора">
-<button class="btn" type="button" id="navApproval" data-view="approval" aria-pressed="true">Заявка на повышение</button>
+<button class="btn" type="button" id="navApproval" data-view="approval" aria-pressed="true">Запрос повышения</button>
 <button class="btn" type="button" id="navEmployee" data-view="reports" aria-pressed="false">Отчёты на повышение</button>
 <button class="btn" type="button" id="navAdmin" data-view="admin" aria-pressed="false">Мастер-аккаунт</button>
 </nav>
@@ -133,13 +133,13 @@
 <div class="grid">
 <div class="field wide"><span class="label">Повышался ли сегодня?</span><div class="radio-group" role="group" aria-label="Повышался ли сегодня"><label class="radio"><input type="radio" name="promotedToday" value="no" checked> Нет</label><label class="radio"><input type="radio" name="promotedToday" value="yes"> Да</label><label class="radio"><input type="radio" name="promotedToday" value="unknown"> ХЗ</label></div></div>
 </div>
-<div class="actions"><button type="button" class="btn primary grow" id="generateBtn">Сформировать заявку</button></div>
+<div class="actions"><button type="button" class="btn primary grow" id="generateBtn">Сформировать запрос</button></div>
 </section>
 <section class="section">
-<div class="output-head"><h2>Готовая заявка</h2><span class="pill" id="outputPill">Предпросмотр</span></div>
+<div class="output-head"><h2>Готовый запрос</h2><span class="pill" id="outputPill">Предпросмотр</span></div>
 <p class="output-meta">После формирования текст копируется автоматически, если браузер разрешает. Проверьте его перед отправкой.</p>
-<textarea id="outputText" aria-label="Готовая заявка" placeholder="Здесь появится заявка из четырёх пунктов…"></textarea>
-<div class="actions"><button id="copyBtn" class="btn primary grow" type="button" disabled>Скопировать заявку</button><button id="resetOutput" class="btn" type="button">Очистить</button></div>
+<textarea id="outputText" aria-label="Готовый запрос" placeholder="Здесь появится запрос из четырёх пунктов…"></textarea>
+<div class="actions"><button id="copyBtn" class="btn primary grow" type="button" disabled>Скопировать запрос</button><button id="resetOutput" class="btn" type="button">Очистить</button></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 <p class="help">При выборе «Да» добавляется «после 00:00», при «ХЗ» — указание проверить дату повышения. Если статик не найден, появится предупреждение, но рапорт всё равно сформируется.</p>
 </section>
