@@ -105,8 +105,8 @@
 </header>
 <div class="test-banner"><b>Тестовая версия.</b> Рабочий CGB-7 не изменён. Критерии загружаются из общего файла GitHub; изменения редактора остаются черновиком до публикации. Пароль мастер-аккаунта демонстрационный.</div>
 <nav class="test-nav" aria-label="Разделы генератора">
-<button class="btn" type="button" id="navApproval" data-view="approval" aria-pressed="true">Рапорты на повышение</button>
-<button class="btn" type="button" id="navEmployee" data-view="reports" aria-pressed="false">Запрос повышения</button>
+<button class="btn" type="button" id="navApproval" data-view="approval" aria-pressed="true">Заявка на повышение</button>
+<button class="btn" type="button" id="navEmployee" data-view="reports" aria-pressed="false">Отчёты на повышение</button>
 <button class="btn" type="button" id="navAdmin" data-view="admin" aria-pressed="false">Мастер-аккаунт</button>
 </nav>
 <details class="section settings" id="settings"><summary><div><h2>Мои данные</h2><p class="sub" id="settingsSummary">Заполняются один раз и сохраняются в браузере</p></div></summary>
@@ -133,13 +133,13 @@
 <div class="grid">
 <div class="field wide"><span class="label">Повышался ли сегодня?</span><div class="radio-group" role="group" aria-label="Повышался ли сегодня"><label class="radio"><input type="radio" name="promotedToday" value="no" checked> Нет</label><label class="radio"><input type="radio" name="promotedToday" value="yes"> Да</label><label class="radio"><input type="radio" name="promotedToday" value="unknown"> ХЗ</label></div></div>
 </div>
-<div class="actions"><button type="button" class="btn primary grow" id="generateBtn">Сформировать рапорт</button></div>
+<div class="actions"><button type="button" class="btn primary grow" id="generateBtn">Сформировать заявку</button></div>
 </section>
 <section class="section">
-<div class="output-head"><h2>Готовый рапорт</h2><span class="pill" id="outputPill">Предпросмотр</span></div>
+<div class="output-head"><h2>Готовая заявка</h2><span class="pill" id="outputPill">Предпросмотр</span></div>
 <p class="output-meta">После формирования текст копируется автоматически, если браузер разрешает. Проверьте его перед отправкой.</p>
-<textarea id="outputText" aria-label="Готовый рапорт" placeholder="Здесь появится рапорт из четырёх пунктов…"></textarea>
-<div class="actions"><button id="copyBtn" class="btn primary grow" type="button" disabled>Скопировать рапорт</button><button id="resetOutput" class="btn" type="button">Очистить</button></div>
+<textarea id="outputText" aria-label="Готовая заявка" placeholder="Здесь появится заявка из четырёх пунктов…"></textarea>
+<div class="actions"><button id="copyBtn" class="btn primary grow" type="button" disabled>Скопировать заявку</button><button id="resetOutput" class="btn" type="button">Очистить</button></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
 <p class="help">При выборе «Да» добавляется «после 00:00», при «ХЗ» — указание проверить дату повышения. Если статик не найден, появится предупреждение, но рапорт всё равно сформируется.</p>
 </section>
@@ -151,13 +151,13 @@
 <p class="field-note" id="employeeConfigStatus" style="margin-bottom:8px"></p>
 <p class="field-note" style="margin-bottom:11px">Для каждого обязательного критерия вставьте ссылку или несколько ссылок через запятую либо с новой строки. Сайт составляет текст, но не проверяет содержание доказательств.</p>
 <div id="employeeCriteria" class="criterion-list"></div>
-<div class="actions"><button type="button" class="btn primary grow" id="employeeGenerate" disabled>Сформировать запрос</button></div>
+<div class="actions"><button type="button" class="btn primary grow" id="employeeGenerate" disabled>Сформировать отчёт</button></div>
 </section>
 <section class="section">
-<div class="output-head"><h2>Готовый запрос повышения</h2><span class="pill" id="employeePill">Предпросмотр</span></div>
+<div class="output-head"><h2>Готовый отчёт на повышение</h2><span class="pill" id="employeePill">Предпросмотр</span></div>
 <p class="output-meta">Проверьте текст, доказательства и свою должность перед отправкой.</p>
-<textarea id="employeeReportOutput" aria-label="Готовый запрос" placeholder="Здесь появится заявление сотрудника…"></textarea>
-<div class="actions"><button class="btn primary grow" id="employeeCopy" type="button" disabled>Скопировать запрос</button><button class="btn" id="employeeReset" type="button">Очистить</button></div>
+<textarea id="employeeReportOutput" aria-label="Готовый отчёт" placeholder="Здесь появится заявление сотрудника…"></textarea>
+<div class="actions"><button class="btn primary grow" id="employeeCopy" type="button" disabled>Скопировать отчёт</button><button class="btn" id="employeeReset" type="button">Очистить</button></div>
 <p id="employeeStatus" class="status" role="status" aria-live="polite"></p>
 <p class="help">Дата по Москве, подпись и два постоянных тега подставляются автоматически. Повышение — один раз в 24 часа.</p>
 </section></div>
@@ -297,7 +297,8 @@ const clean=s=>norm(s).replace(/[*_\x60\[\]]/g,"").trim();
 const getStatic=s=>{let v=norm(s);return /^\d{3}\s*-\s*\d{3}$/.test(v)?v.replace(/\s/g,""):/^\d{6}$/.test(v)?v.slice(0,3)+"-"+v.slice(3):""};
 function tag(s,role=false){let v=norm(s);if(/^\d{15,22}$/.test(v))return role?"<@&"+v+">":"<@"+v+">";let m=v.match(role?/^<@&(\d{15,22})>$/:/^<@!?(\d{15,22})>$/);return m?(role?"<@&":"<@")+m[1]+">":""}
 function personalTag(s){let m=norm(s).match(/^<?(?:@!?)?(\d{15,22})>?$/);return m?"<@"+m[1]+">":""}
-function rankIdx(s){let mention=clean(s).match(/^<@&(\d{15,22})>$/);if(mention)return ({"1367600862565892106":10,"1367600860728659988":9,"1367600857713082500":8,"1367600856525963365":7,"1367600855318266029":6,"1367600854277816452":5,"1367600853338423447":4})[mention[1]]??-1;let n=clean(s).toLowerCase().replace(/ё/g,"е").replace(/^[«"']+|[»"'.;:]+$/g,"");return ranks.findIndex(r=>r[1].test(n))}
+const promotionRoleTags={10:"1367600862565892106",9:"1367600860728659988",8:"1367600857713082500",7:"1367600856525963365",6:"1367600855318266029",5:"1367600854277816452",4:"1367600853338423447"};
+function rankIdx(s){let mention=clean(s).match(/^<@&(\d{15,22})>$/);if(mention){let entry=Object.entries(promotionRoleTags).find(([,id])=>id===mention[1]);return entry?Number(entry[0]):-1;}let n=clean(s).toLowerCase().replace(/ё/g,"е").replace(/^[«"']+|[»"'.;:]+$/g,"");return ranks.findIndex(r=>r[1].test(n))}
 function prettyName(s){return clean(s).split(/\s+/).filter(Boolean).map(w=>w.split("-").map(p=>p?p[0].toLocaleUpperCase("ru")+p.slice(1).toLocaleLowerCase("ru"):"").join("-")).join(" ")}
 function parseReport(raw){
  let t=norm(raw).replace(/[*\x60\[\]]/g,""),name="",rank=-1,stat="",discord="",warnings=[];
@@ -338,7 +339,7 @@ save();
 if(!$("myName").value.trim())$("settings").open=true;
 function validLink(v){try{let u=new URL(v);return ["https:","http:"].includes(u.protocol)&&["discord.com","www.discord.com","discordapp.com","www.discordapp.com","ptb.discord.com","canary.discord.com"].includes(u.hostname)&&/^\/channels\/\d+\/\d+\/\d+\/?$/.test(u.pathname)}catch(e){return false}}
 function build(){
- let errors=[],myName=$("myName").value.trim(),myStatic=getStatic($("myStatic").value),myTag=personalTag($("myDiscord").value),name=applicant.name,stat=applicant.stat,dtag=applicant.discord,rank=applicant.rank,next=rank>0?ranks[rank-1][0].toLocaleLowerCase("ru"):"",link=$("approvalLink").value.trim(),msk=todayMsk(),date=formatDate(msk);
+ let errors=[],myName=$("myName").value.trim(),myStatic=getStatic($("myStatic").value),myTag=personalTag($("myDiscord").value),name=applicant.name,stat=applicant.stat,dtag=applicant.discord,rank=applicant.rank,next=rank>0?(promotionRoleTags[rank-1]?"<@&"+promotionRoleTags[rank-1]+">":ranks[rank-1][0].toLocaleLowerCase("ru")):"",link=$("approvalLink").value.trim(),msk=todayMsk(),date=formatDate(msk);
  if(!myName)errors.push("Укажите своё имя");if(!myStatic)errors.push("Укажите свой статик");if(!myTag)errors.push("Укажите свой Discord-тег");if(!name)errors.push("Уточните имя сотрудника");if(!dtag)errors.push("Уточните тег сотрудника");if(!stat)errors.push("Статик сотрудника не указан");if(rank===0)errors.push("Главный врач — высшая должность");else if(!next)errors.push("Уточните текущую должность");if(!link)errors.push("Не указана ссылка на заявление");else if(!validLink(link))errors.push("Проверьте ссылку на сообщение Discord");if(date.startsWith("["))errors.push("Уточните дату");
  let promotion=document.querySelector('input[name="promotedToday"]:checked').value, later=promotion==="yes"?" после 00:00":"", prefix=promotion==="unknown"?"Проверить когда повышался, повысить до ":"Запрашиваю повышение до ";
  let out=["1. "+[myName||"[имя фамилия]",myStatic].filter(Boolean).join(" ")+" // "+(myTag||"[тег]"),"2. "+[name||"[имя фамилия]",stat].filter(Boolean).join(" ")+" // "+(dtag||"[тег]"),"3. "+prefix+(next||"[уточнить должность]")+later+", согласно "+(link||"[ссылка на заявление]"),"4. "+date,"<@&1367600843808964738>"];
@@ -458,7 +459,7 @@ function composeReport(data,config,proofs,date){
  if(!mention)errors.push("Укажите свой Discord-ID");
  const criteria=activeCriteria(config,rank);if(!criteria.length)errors.push("Для этой ступени нет включённых критериев");
  const lines=criteria.map(c=>{const proof=proofLinks(proofs[c.key]);if(!proof.links.length)errors.push("Нет доказательств: "+c.label);if(proof.invalid)errors.push("Проверьте ссылку: "+c.label);return c.label+": "+(proof.links.length?proof.links.join(", "):"[ссылка не указана]")});
- return {text:["Заведующему отделением Скорой медицинской помощи Портнову Константину Олеговичу","От "+[from||"[имя фамилия]",stat||"[статик]"].join(" ")+" // "+(mention||"[Discord-тег]"),"ЗАЯВЛЕНИЕ:","Я, "+(fio||"[ФИО]")+", являюсь <@&"+position.tag+">, предоставляю доказательства проделанной работы: ","","Обязательные условия по пунктам",...lines,"Дата: "+date,"Подпись: "+(fio.split(" ")[0]||"[фамилия]"),"<@&1367600836179529829>","<@&1367600842009739385>"].join("\n"),errors};
+ return {text:["Заведующему отделением Скорой медицинской помощи Портнову Константину Олеговичу","От "+[from||"[имя фамилия]",stat||"[статик]"].join(" ")+" // "+(mention||"[Discord-тег]"),"ЗАЯВЛЕНИЕ:","Я, "+(fio||"[ФИО]")+", являюсь "+position.role+", предоставляю доказательства проделанной работы: ","","Обязательные условия по пунктам",...lines,"Дата: "+date,"Подпись: "+(fio.split(" ")[0]||"[фамилия]"),"<@&1367600836179529829>","<@&1367600842009739385>"].join("\n"),errors};
 }
 // UI
 let localDraft=readLocal(CONFIG_KEY,null),publishedConfig=defaults(),publishedLoaded=false,publishedFailed=false;
